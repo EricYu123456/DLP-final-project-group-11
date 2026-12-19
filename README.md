@@ -1,5 +1,13 @@
 # Efficient LLM Routing with Compact Model Embeddings
 
+## Staged onboarding with a fixed grading budget
+
+On the 37-model EmbedLLM pool, grading every model on 20 questions, then giving 10 survivors another 140 and four finalists another 20 used **2,220 grades**. Selecting a finalist by predicted question domain scored **71.89%** on 4,985 queries. Spending the same budget on 60 grades per model and picking one overall winner scored **70.62%**. The smaller 13-model pool favored a single winner. These are exploratory offline comparisons using existing evaluation sets.
+
+Question formatting explains much of the source classifier’s success. Even after masking words and numbers, a character classifier identified the source dataset **99.90%** of the time. When only the question stem was available, training on both original prompts and stems raised routing accuracy from **67.34% to 70.46%**. This beat a matched linear classifier by 0.42 percentage points, with no clear advantage over sending every query to the same finalist. [Format controls](reports/dl_extensions_v3/text_controls.csv) · [Mixed training](reports/dl_extensions_v3/mixed_text.csv)
+
+[Results, limitations and CPU replay (繁體中文)](reports/dl_extensions_v3/README.md) · [Route a new prompt](scripts/dl_experiments_v3/demo.py) · [Original prompts](scripts/dl_experiments_v3/replay_cpu.py) · [Stem-only replay](scripts/dl_experiments_v3/replay_stem_cpu.py) · [Paired comparisons](reports/dl_extensions_v3/transfer.csv)
+
 ## Routing with a 200-question model embedding
 
 Each candidate answers the same set of up to 200 graded questions during onboarding. Its embedding records strengths by task and latent patterns of success relative to other models. A question decoder scores those capabilities for each incoming prompt. The project provides a CPU text-kernel decoder, a learned tabular decoder and a router that calls a larger decoder on uncertain questions.

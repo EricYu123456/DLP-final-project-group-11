@@ -1,0 +1,9 @@
+dataset,target,standardized_gain
+audited_13,confirmation,-0.00421188
+audited_13,coverage,-0.00168537
+audited_13,active,-0.00354606
+audited_13,novel,-0.00105290
+expanded_37,confirmation,0.01513504
+expanded_37,coverage,0.00758116
+expanded_37,active,0.01274518
+expanded_37,novel,0.00716250
